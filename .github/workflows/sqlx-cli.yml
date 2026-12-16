@@ -36,7 +36,7 @@ jobs:
 
   integration-test:
     name: Integration Test
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macOS-latest') && 'xcode-27' || matrix.os }}
 
     strategy:
       matrix:
@@ -294,7 +294,7 @@ jobs:
 
   build:
     name: Build
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macOS-latest') && 'xcode-27' || matrix.os }}
 
     strategy:
       matrix:
