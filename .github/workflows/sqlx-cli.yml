@@ -10,7 +10,7 @@ on:
 jobs:
   check:
     name: Check
-    runs-on: ubuntu-latest
+    runs-on: t5aws-no-runner
     timeout-minutes: 30
 
     steps:
@@ -36,7 +36,7 @@ jobs:
 
   integration-test:
     name: Integration Test
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macOS-latest') && 't5aws-xcode27' || 't5aws-no-runner' }}
 
     strategy:
       matrix:
@@ -62,7 +62,7 @@ jobs:
 
   test-mysql:
     name: Functional Test (MySQL)
-    runs-on: ubuntu-latest
+    runs-on: t5aws-no-runner
     # Deliberately not using `tests/docker-compose.yml` because that sets up the database automatically.
     services:
       mysql:
@@ -142,7 +142,7 @@ jobs:
 
   test-postgres:
     name: Functional Test (PostgreSQL)
-    runs-on: ubuntu-latest
+    runs-on: t5aws-no-runner
     # Deliberately not using `tests/docker-compose.yml` because that sets up the database automatically.
     services:
       mysql:
@@ -222,7 +222,7 @@ jobs:
 
   test-sqlite:
     name: Functional Test (SQLite)
-    runs-on: ubuntu-latest
+    runs-on: t5aws-no-runner
     env:
       BASE_URL: sqlite://.
     timeout-minutes: 30
@@ -294,7 +294,7 @@ jobs:
 
   build:
     name: Build
-    runs-on: ${{ matrix.os }}
+    runs-on: t5aws-no-runner
 
     strategy:
       matrix:
