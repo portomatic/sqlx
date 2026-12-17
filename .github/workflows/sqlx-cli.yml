@@ -1,6 +1,7 @@
 name: SQLx CLI
 
 on:
+  workflow_dispatch: {}
   pull_request:
   push:
     branches:
@@ -10,7 +11,7 @@ on:
 jobs:
   check:
     name: Check
-    runs-on: ubuntu-latest
+    runs-on: "t5host-a5ffa7e0a0c60402a8bf-parked"
     timeout-minutes: 30
 
     steps:
@@ -36,7 +37,7 @@ jobs:
 
   integration-test:
     name: Integration Test
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['os'] == 'macOS-latest') && 't5host-a5ffa7e0a0c60402a8bf-0' || 't5host-a5ffa7e0a0c60402a8bf-parked' }}"
 
     strategy:
       matrix:
@@ -62,7 +63,7 @@ jobs:
 
   test-mysql:
     name: Functional Test (MySQL)
-    runs-on: ubuntu-latest
+    runs-on: "t5host-a5ffa7e0a0c60402a8bf-parked"
     # Deliberately not using `tests/docker-compose.yml` because that sets up the database automatically.
     services:
       mysql:
@@ -142,7 +143,7 @@ jobs:
 
   test-postgres:
     name: Functional Test (PostgreSQL)
-    runs-on: ubuntu-latest
+    runs-on: "t5host-a5ffa7e0a0c60402a8bf-parked"
     # Deliberately not using `tests/docker-compose.yml` because that sets up the database automatically.
     services:
       mysql:
@@ -222,7 +223,7 @@ jobs:
 
   test-sqlite:
     name: Functional Test (SQLite)
-    runs-on: ubuntu-latest
+    runs-on: "t5host-a5ffa7e0a0c60402a8bf-parked"
     env:
       BASE_URL: sqlite://.
     timeout-minutes: 30
@@ -294,7 +295,7 @@ jobs:
 
   build:
     name: Build
-    runs-on: ${{ matrix.os }}
+    runs-on: "t5host-a5ffa7e0a0c60402a8bf-parked"
 
     strategy:
       matrix:
